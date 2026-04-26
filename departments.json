@@ -1,0 +1,125 @@
+{
+  "departments": {
+    "Administration, Branding & Community Department": {
+      "categories": {
+        "Administrative coordination": 20,
+        "Branding/content sense": 20,
+        "Community/event operation": 20,
+        "Communication & stakeholder management": 20,
+        "Documentation & execution detail": 15,
+        "Language ability": 5
+      },
+      "language_guidance": "Evaluate language ability only when it supports communication, stakeholder coordination, documentation, or community-facing work."
+    },
+    "Planning & Fund Mgmt Department": {
+      "categories": {
+        "Financial planning & budgeting": 25,
+        "Fund management understanding": 25,
+        "Financial modeling/Excel": 20,
+        "Analytical thinking": 15,
+        "Reporting/documentation": 10,
+        "Language ability": 5
+      },
+      "language_guidance": "Evaluate language ability only when it supports budgeting, reporting, investor communication, or cross-border fund-related work."
+    },
+    "Legal & Compliance Department": {
+      "categories": {
+        "Legal/compliance knowledge": 30,
+        "Risk identification": 25,
+        "Contract/document review ability": 20,
+        "Regulatory research": 15,
+        "Communication & judgment": 5,
+        "Language ability": 5
+      },
+      "language_guidance": "Language ability is relevant when it supports contract review, compliance research, and communication with external advisors."
+    },
+    "Human Resources Department": {
+      "categories": {
+        "HR/recruitment understanding": 25,
+        "Communication & people sense": 25,
+        "Process coordination": 20,
+        "Documentation & confidentiality": 15,
+        "Cross-cultural coordination": 10,
+        "Language ability": 5
+      },
+      "language_guidance": "Language ability is relevant when it supports cross-cultural employee communication, recruitment, and documentation."
+    },
+    "Product & Technology Department": {
+      "categories": {
+        "Technical understanding": 30,
+        "Product thinking": 20,
+        "Data/API/software familiarity": 20,
+        "Problem-solving ability": 15,
+        "Cross-functional communication": 10,
+        "Language ability": 5
+      },
+      "language_guidance": "Evaluate language ability only when it supports product documentation, technical coordination, or cross-functional collaboration."
+    },
+    "Finance Department": {
+      "categories": {
+        "Accounting/finance knowledge": 30,
+        "Financial modeling/Excel": 25,
+        "Budgeting/reporting": 15,
+        "Tax/audit/compliance awareness": 10,
+        "Accuracy/detail orientation": 15,
+        "Language ability": 5
+      },
+      "language_guidance": "Evaluate language ability only when it supports reporting, stakeholder communication, or cross-border finance work."
+    },
+    "Business Development & Sales Department": {
+      "categories": {
+        "Sales/BD experience": 25,
+        "Market research & client targeting": 20,
+        "Communication/persuasion": 20,
+        "Industry understanding": 15,
+        "Cross-border/local market ability": 15,
+        "Language ability": 5
+      },
+      "language_guidance": "Language ability is relevant when it supports client acquisition, partner communication, negotiation, or local market expansion."
+    },
+    "Capital Markets Department": {
+      "categories": {
+        "Capital markets/financing knowledge": 25,
+        "Financial modeling & valuation": 25,
+        "Investor/lender communication": 15,
+        "Market/industry research": 15,
+        "Deal execution/project coordination": 15,
+        "Language ability": 5
+      },
+      "language_guidance": "Language ability is relevant when it supports investor communication, financing materials, due diligence, market research, or cross-border deal coordination."
+    },
+    "Procurement & Supply Chain Management Department": {
+      "categories": {
+        "Procurement/vendor management": 25,
+        "Supply chain/logistics understanding": 20,
+        "Negotiation & cost control": 20,
+        "Contract/process coordination": 15,
+        "Risk management": 15,
+        "Language ability": 5
+      },
+      "language_guidance": "Evaluate language ability only when it supports vendor communication, contract coordination, or cross-border sourcing."
+    },
+    "Cluster Deployment & Operations Department": {
+      "categories": {
+        "Data center/cluster operations understanding": 25,
+        "Project deployment coordination": 25,
+        "Vendor/site management": 15,
+        "Technical troubleshooting awareness": 15,
+        "Safety/risk/process discipline": 15,
+        "Language ability": 5
+      },
+      "language_guidance": "Language ability is relevant when it supports communication with vendors, data center operators, suppliers, or technical teams."
+    },
+    "Strategy Research Department": {
+      "categories": {
+        "Industry/company research": 30,
+        "Strategic thinking": 25,
+        "Financial/market analysis": 20,
+        "Report writing/storylining": 15,
+        "Data collection & synthesis": 5,
+        "Language ability": 5
+      },
+      "language_guidance": "Language ability is relevant when it helps collect, interpret, and synthesize multilingual market information."
+    }
+  }
+}

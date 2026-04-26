@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Candidate Evaluation Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero-card">
+      <div>
+        <p class="eyebrow">Internal Demo MVP</p>
+        <h1>HR Candidate Evaluation Dashboard</h1>
+        <p class="hero-copy">
+          This beginner-friendly demo shows how an internal team could review a sample resume
+          against department-specific criteria. It is for demonstration only and should not be
+          used to make real hiring decisions.
+        </p>
+      </div>
+      <div class="disclaimer-box">
+        <h2>Disclaimer</h2>
+        <p>
+          This MVP is a decision-support demo. Final hiring decisions must be made by people,
+          not by this tool.
+        </p>
+      </div>
+    </section>
+
+    <section class="workspace-grid">
+      <section class="panel form-panel">
+        <h2>Evaluate Candidate</h2>
+        <label for="department">Department</label>
+        <select id="department" name="department">
+          {% for department_name in departments.keys() %}
+          <option value="{{ department_name }}">{{ department_name }}</option>
+          {% endfor %}
+        </select>
+
+        <label for="resume-text">Resume</label>
+        <textarea id="resume-text" name="resume-text" rows="18">{{ sample_resume }}</textarea>
+
+        <button id="evaluate-button" type="button">Evaluate Candidate</button>
+        <p id="form-message" class="form-message" aria-live="polite"></p>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="results-header">
+          <div>
+            <p class="eyebrow">Evaluation Result</p>
+            <h2 id="result-department">Choose a department and run the demo</h2>
+          </div>
+          <div class="score-chip">
+            <span id="final-score">--</span>
+            <small>out of 100</small>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <article class="metric-card">
+            <span class="metric-label">Score Band</span>
+            <strong id="score-band">Not evaluated</strong>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Top Message</span>
+            <strong id="fit-summary-headline">Waiting for evaluation</strong>
+          </article>
+        </div>
+
+        <section class="table-section">
+          <h3>Category Breakdown</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Score</th>
+                  <th>Weight</th>
+                  <th>Weighted Contribution</th>
+                  <th>Explanation</th>
+                </tr>
+              </thead>
+              <tbody id="results-table-body">
+                <tr>
+                  <td colspan="5" class="empty-state">Results will appear here after evaluation.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="insights-grid">
+          <article class="insight-card">
+            <h3>Strengths</h3>
+            <ul id="strengths-list">
+              <li>Top strengths will appear here.</li>
+            </ul>
+          </article>
+
+          <article class="insight-card">
+            <h3>Potential Gaps</h3>
+            <ul id="gaps-list">
+              <li>Potential gaps will appear here.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="fit-summary-card">
+          <h3>Department Fit Summary</h3>
+          <p id="fit-summary-text">
+            This area will show a short department-specific summary after evaluation.
+          </p>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const evaluateButton = document.getElementById("evaluate-button");
+    const departmentSelect = document.getElementById("department");
+    const resumeTextarea = document.getElementById("resume-text");
+    const formMessage = document.getElementById("form-message");
+    const resultDepartment = document.getElementById("result-department");
+    const finalScore = document.getElementById("final-score");
+    const scoreBand = document.getElementById("score-band");
+    const fitSummaryHeadline = document.getElementById("fit-summary-headline");
+    const fitSummaryText = document.getElementById("fit-summary-text");
+    const tableBody = document.getElementById("results-table-body");
+    const strengthsList = document.getElementById("strengths-list");
+    const gapsList = document.getElementById("gaps-list");
+
+    function renderList(target, items, fallback) {
+      target.innerHTML = "";
+      if (!items || items.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = fallback;
+        target.appendChild(li);
+        return;
+      }
+
+      items.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        target.appendChild(li);
+      });
+    }
+
+    function renderTable(rows) {
+      tableBody.innerHTML = "";
+      rows.forEach((row) => {
+        const tr = document.createElement("tr");
+        const categoryCell = document.createElement("td");
+        const scoreCell = document.createElement("td");
+        const weightCell = document.createElement("td");
+        const contributionCell = document.createElement("td");
+        const explanationCell = document.createElement("td");
+
+        categoryCell.textContent = row.category;
+        scoreCell.textContent = row.score;
+        weightCell.textContent = `${row.weight_percent}%`;
+        contributionCell.textContent = row.weighted_contribution.toFixed(2);
+        explanationCell.textContent = row.explanation;
+
+        tr.appendChild(categoryCell);
+        tr.appendChild(scoreCell);
+        tr.appendChild(weightCell);
+        tr.appendChild(contributionCell);
+        tr.appendChild(explanationCell);
+        tableBody.appendChild(tr);
+      });
+    }
+
+    async function evaluateCandidate() {
+      const payload = {
+        department: departmentSelect.value,
+        resume_text: resumeTextarea.value
+      };
+
+      evaluateButton.disabled = true;
+      evaluateButton.textContent = "Evaluating...";
+      formMessage.textContent = "Running backend demo evaluation...";
+
+      try {
+        const response = await fetch("/evaluate", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Something went wrong during evaluation.");
+        }
+
+        resultDepartment.textContent = data.department;
+        finalScore.textContent = data.final_score.toFixed(2);
+        scoreBand.textContent = data.score_band;
+        fitSummaryHeadline.textContent = data.score_band;
+        fitSummaryText.textContent = data.fit_summary;
+        renderTable(data.category_breakdown);
+        renderList(strengthsList, data.strengths, "No strengths were returned.");
+        renderList(gapsList, data.gaps, "No gaps were returned.");
+        formMessage.textContent = "Evaluation complete.";
+      } catch (error) {
+        formMessage.textContent = error.message;
+      } finally {
+        evaluateButton.disabled = false;
+        evaluateButton.textContent = "Evaluate Candidate";
+      }
+    }
+
+    evaluateButton.addEventListener("click", evaluateCandidate);
+  </script>
+</body>
+</html>
